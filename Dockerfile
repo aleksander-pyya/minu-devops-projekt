@@ -1,5 +1,5 @@
 # 1. Võtame aluseks ametliku ja kerge veebiserveri (Nginx)
-FROM nginx:alpine
+FROM nginx:alpiiiiiine-katki
 
 # 2. Kopeerime oma index.html faili veebiserveri vaikekausta
 COPY index.html /usr/share/nginx/html/
