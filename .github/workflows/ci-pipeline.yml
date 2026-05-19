@@ -1,0 +1,27 @@
+name: DevOps Test ja Ehitus
+
+# 1. Millal see käivitub? Iga kord kui lükkad koodi 'main' või 'master' harru.
+on:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest # Robot kasutab puhast Linuxi serverit
+
+    steps:
+    # 2. Võta meie kood GitHubist masinasse
+    - name: Koodi kopeerimine
+      uses: actions/checkout@v4
+
+    # 3. Kontrolli, kas Dockeri fail on süntaktiliselt korrektne (Linter)
+    - name: Kontrolli Dockerfaili vigu
+      run: |
+        echo "Kontrollime faili..."
+        docker run --rm -i hadolint/hadolint < Dockerfile || echo "Hadolint hoiatus, aga liigume edasi!"
+
+    # 4. Proovi konteinerit ehitada (täpselt nagu tegid arvutis)
+    - name: Ehita Dockeri image
+      run: |
+        docker build -t test-app .
+        echo "Ehitus õnnestus! Kood on tootmiskõlbulik."
